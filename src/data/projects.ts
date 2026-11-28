@@ -11,7 +11,7 @@ export type Block =
   | { type: 'p'; fr: string; en: string }
   | { type: 'list'; items: Html[] }
   | { type: 'skills'; items: { title: Html; text: Html }[] }
-  | { type: 'gallery'; items: { src: string | null; alt: string; caption: Html }[] }
+  | { type: 'gallery'; items: { src: string | null; alt: string; caption: Html; /** schéma dense : pleine largeur, clic pour agrandir */ zoom?: boolean }[] }
   | { type: 'doc'; title: Html; text: Html; href: string };
 
 export interface Section { title: L10n; blocks: Block[] }
@@ -70,6 +70,13 @@ const meta: Meta[] = [
     short: { fr: 'Réseau du site de Marseille', en: 'Marseille site network' },
   },
   {
+    modal: 'modal13', slug: 'homelab',
+    context: { fr: 'Projet personnel · 2026', en: 'Personal project · 2026' },
+    domains: ['network', 'security', 'web'],
+    image: 'assets/projects/homelab/cover.png', fit: 'cover',
+    short: { fr: 'Homelab — Proxmox, NAS & Nomad', en: 'Homelab — Proxmox, NAS & Nomad' },
+  },
+  {
     modal: 'modal11', slug: 'maquettes-tp-gns3',
     context: { fr: 'Pour l’IUT · 2026', en: 'For the IUT · 2026' },
     domains: ['network', 'security'],
@@ -82,13 +89,6 @@ const meta: Meta[] = [
     domains: ['network', 'security'],
     image: 'assets/projects/ansible-lab/architecture.png', fit: 'contain',
     short: { fr: 'Lab KVM — Bastion, Ansible & Teleport', en: 'KVM Lab — Bastion, Ansible & Teleport' },
-  },
-  {
-    modal: 'modal13', slug: 'homelab',
-    context: { fr: 'Projet personnel · 2026', en: 'Personal project · 2026' },
-    domains: ['network', 'security', 'web'],
-    image: 'assets/projects/homelab/architecture.png', fit: 'contain',
-    short: { fr: 'Homelab — Proxmox, NAS & Nomad', en: 'Homelab — Proxmox, NAS & Nomad' },
   },
   {
     modal: 'modal12', slug: 'omniscientia',

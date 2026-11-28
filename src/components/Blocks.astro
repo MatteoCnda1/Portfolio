@@ -33,10 +33,17 @@ const h = (s: string) => typo(s, lang);
       );
     case 'gallery':
       return (
-        <div class:list={['cs-gallery', { 'cs-gallery--single': b.items.length === 1 }]}>
+        <div class:list={['cs-gallery', { 'cs-gallery--single': b.items.length === 1, 'cs-gallery--zoom': b.items.some((f) => f.zoom) }]}>
           {b.items.map((f) => (
             <figure>
-              {f.src && (
+              {f.src && f.zoom && (
+                /* Schéma dense : proportions d'origine, toute la largeur, clic pour la pleine résolution. */
+                <a class="plate plate--zoom" href={img(f.src).src} target="_blank" rel="noopener">
+                  <Image src={img(f.src)} alt={f.alt} widths={[700, 1000, 1400, 1900]} sizes="(max-width: 1000px) 100vw, 66vw" format="webp" quality={85} />
+                  <span class="sr-only">{lang === 'fr' ? '(pleine résolution, nouvel onglet)' : '(full resolution, new tab)'}</span>
+                </a>
+              )}
+              {f.src && !f.zoom && (
                 <div class="plate plate--contain plate--color">
                   <Image src={img(f.src)} alt={f.alt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, 45vw" format="webp" quality={80} />
                 </div>
@@ -97,6 +104,9 @@ const h = (s: string) => typo(s, lang);
     margin-block: 2em;
   }
   .cs-gallery--single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .cs-gallery--zoom { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .cs-gallery .plate--zoom { display: block; aspect-ratio: auto; background: #fff; cursor: zoom-in; }
+  .cs-gallery .plate--zoom :global(img) { display: block; width: 100%; height: auto; object-fit: contain; }
   .cs-gallery figure { margin: 0; }
   .cs-gallery .plate { aspect-ratio: 4 / 3; }
   .cs-gallery figcaption { margin-top: 10px; color: var(--creme-3); text-transform: none; letter-spacing: 0.02em; }
