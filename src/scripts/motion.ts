@@ -57,6 +57,36 @@ function scrollLinked() {
   });
 }
 
+/* Hero : l'illustration défile à 0,22× la page et glisse de ±14 px avec la souris. */
+function heroParallax() {
+  const media = document.querySelector<HTMLElement>('[data-hero-media]');
+  if (!media) return;
+  let sy = 0;
+  let mx = 0;
+  let my = 0;
+  let frame = 0;
+  const apply = () => {
+    frame = 0;
+    media.style.transform = `translate3d(${mx * -14}px, ${sy * 0.22 + my * -8}px, 0)`;
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(apply); };
+  window.addEventListener('scroll', () => {
+    // Au-delà du premier écran, le hero n'est plus visible : inutile de recalculer.
+    if (window.scrollY > window.innerHeight * 1.2 && sy > window.innerHeight) return;
+    sy = window.scrollY;
+    queue();
+  }, { passive: true });
+  if (finePointer) {
+    window.addEventListener('pointermove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+      queue();
+    }, { passive: true });
+  }
+  sy = window.scrollY;
+  apply();
+}
+
 /* Rideau vers une étude de cas : il monte, affiche le titre, puis la page suivante le retire
    (voir le script inline de Base.astro et html[data-curtain] dans global.css). */
 function curtain() {
@@ -103,5 +133,6 @@ root.dataset.motion = 'ready';
 if (!reduce) {
   reveals();
   scrollLinked();
+  heroParallax();
   curtain();
 }

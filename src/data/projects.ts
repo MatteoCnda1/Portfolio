@@ -51,8 +51,6 @@ interface Meta {
   position?: string;
   /** Titre court pour l'index */
   short: L10n;
-  /** Nom du nœud sur la carte de l'accueil (par défaut : le début de `short`, avant le tiret) */
-  node?: L10n;
 }
 
 // Ordre = pertinence professionnelle : le plus récent et le plus technique d'abord.
@@ -70,7 +68,6 @@ const meta: Meta[] = [
     domains: ['network', 'security'],
     image: 'assets/projects/reseau-marseille/architecture.png', fit: 'contain',
     short: { fr: 'Réseau du site de Marseille', en: 'Marseille site network' },
-    node: { fr: 'Réseau de Marseille', en: 'Marseille network' },
   },
   {
     modal: 'modal11', slug: 'maquettes-tp-gns3',
@@ -106,7 +103,6 @@ const meta: Meta[] = [
     domains: ['embedded'],
     image: 'assets/projects/stage/iter_stand.jpg', fit: 'cover', position: '50% 55%',
     short: { fr: 'Stage — Embarqué BLE sur STeaMi', en: 'Internship — BLE on STeaMi' },
-    node: { fr: 'Stage STeaMi BLE', en: 'STeaMi BLE internship' },
   },
   {
     modal: 'modal6', slug: 'projet-integratif',
@@ -121,7 +117,6 @@ const meta: Meta[] = [
     domains: ['network'],
     image: 'assets/superv_pr.png', fit: 'contain',
     short: { fr: 'Supervision DHCP & parc', en: 'DHCP & fleet monitoring' },
-    node: { fr: 'Supervision DHCP', en: 'DHCP monitoring' },
   },
   {
     modal: 'modal4', slug: 'vision-par-ordinateur',
@@ -129,7 +124,6 @@ const meta: Meta[] = [
     domains: ['data', 'security'],
     image: 'assets/projects/computer_vision.png', fit: 'cover',
     short: { fr: 'Détection de silhouettes', en: 'Silhouette detection' },
-    node: { fr: 'Vision par ordinateur', en: 'Computer vision' },
   },
   {
     modal: 'modal3', slug: 'capture-the-flag',
@@ -144,7 +138,6 @@ const meta: Meta[] = [
     domains: ['data'],
     image: 'assets/projects/twitter.png', fit: 'cover',
     short: { fr: 'Analyse de données Twitter', en: 'Twitter data analysis' },
-    node: { fr: 'Données Twitter', en: 'Twitter data' },
   },
   {
     modal: 'modal1', slug: 'ruche-connectee',
@@ -190,10 +183,6 @@ export const projects: Project[] = meta.map((m, i) => {
 });
 
 export const featured = projects.slice(0, 3);
-
-export function nodeLabel(p: Project, lang: 'fr' | 'en'): string {
-  return p.node?.[lang] ?? p.short[lang].split(' — ')[0]!;
-}
 
 export function tagLabel(tag: Tag, lang: 'fr' | 'en'): string {
   return typeof tag === 'string' ? tag : tag[lang];
