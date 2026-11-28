@@ -2658,7 +2658,7 @@
   },
   {
     "card": {
-      "image": "assets/projects/homelab/architecture.png",
+      "image": "assets/projects/homelab/cover.png",
       "category": {
         "fr": "Systèmes & Réseaux",
         "en": "Systems & Networking"
@@ -2685,7 +2685,7 @@
       "fr": "Mon infrastructure à la maison : un hôte <strong>Proxmox</strong> qui fait tourner mes services en conteneurs, un NAS pour les données, un accès distant par <strong>Tailscale</strong> sans aucun port ouvert, <strong>Homelab Hub</strong>, l'application de bureau qui pilote le tout, et <strong>Nomad</strong>, le client web de mon serveur multimédia.",
       "en": "My home infrastructure: a <strong>Proxmox</strong> host running my services in containers, a NAS for data, remote access over <strong>Tailscale</strong> with no open ports, <strong>Homelab Hub</strong>, the desktop app that runs it all, and <strong>Nomad</strong>, the web client for my media server."
     },
-    "cover": "assets/projects/homelab/architecture.png",
+    "cover": "assets/projects/homelab/cover.png",
     "sections": [
       {
         "title": {
@@ -2697,6 +2697,32 @@
             "type": "p",
             "fr": "Un hôte <strong>Proxmox VE</strong> toujours allumé fait tourner chaque service dans son propre conteneur <strong>LXC</strong> Debian : le serveur multimédia, Nomad, Mandrix (un réseau social privé entre amis) et le serveur de sauvegarde de RudyLink. Les données sont sur un <strong>NAS</strong> exporté en NFS, monté par l'hôte puis dans les conteneurs avec un mappage d'UID (<code>lxc.idmap</code>).",
             "en": "An always-on <strong>Proxmox VE</strong> host runs each service in its own Debian <strong>LXC</strong> container: the media server, Nomad, Mandrix (a private social network for friends) and RudyLink's backup server. Data lives on a <strong>NAS</strong> exported over NFS, mounted by the host and then into containers with UID mapping (<code>lxc.idmap</code>)."
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "src": "assets/projects/homelab/architecture-drawio.png",
+                "alt": "Schéma d'architecture du homelab",
+                "caption": {
+                  "fr": "Schéma draw.io : le VPS, les services Internet et la maison (pve, conteneurs, disques). Cliquer pour agrandir.",
+                  "en": "draw.io diagram: the VPS, internet services and home (pve, containers, disks). Click to enlarge."
+                },
+                "zoom": true
+              }
+            ]
+          },
+          {
+            "type": "doc",
+            "title": {
+              "fr": "Schéma d'architecture du homelab",
+              "en": "Homelab architecture diagram"
+            },
+            "text": {
+              "fr": "VPS, Internet et maison, réalisé sous draw.io (PDF vectoriel)",
+              "en": "VPS, internet and home, made with draw.io (vector PDF)"
+            },
+            "href": "docs/homelab_architecture.pdf"
           }
         ]
       },
