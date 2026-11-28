@@ -35,7 +35,8 @@ const t = {
   certLabel: { fr: 'Certifications', en: 'Certifications' },
   certTitle: { fr: ['Validé', 'par l’industrie'], en: ['Backed', 'by industry'] },
   done: { fr: 'Obtenue', en: 'Earned' },
-  prep: { fr: 'En préparation', en: 'In progress' },
+  ongoing: { fr: 'En cours', en: 'In progress' },
+  prep: { fr: 'En préparation', en: 'Preparing' },
   visionLabel: { fr: 'Vision', en: 'Vision' },
   beyondLabel: { fr: 'Au-delà de la technique', en: 'Beyond the technical side' },
 };
@@ -138,11 +139,11 @@ const t = {
     </header>
     <ul class="certs__list" role="list">
       {certifications.map((c) => (
-        <li class:list={['cert', { 'cert--prep': c.status === 'prep' }]} data-reveal>
+        <li class:list={['cert', { 'cert--prep': c.status !== 'done' }]} data-reveal>
           <span class="cert__name">{c.name}</span>
           <span class="cert__detail">{c.detail[lang]}</span>
           <span class="cert__issuer mono muted">{c.issuer}{c.when && ` · ${c.when[lang]}`}</span>
-          <span class="cert__status mono">{c.status === 'done' ? t.done[lang] : t.prep[lang]}</span>
+          <span class="cert__status mono">{t[c.status][lang]}</span>
         </li>
       ))}
     </ul>

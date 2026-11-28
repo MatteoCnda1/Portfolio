@@ -1748,5 +1748,1167 @@
         "en": "Network isolation"
       }
     ]
+  },
+  {
+    "card": {
+      "image": "assets/projects/rudylink/cover.jpg",
+      "category": {
+        "fr": "Entrepreneuriat & Web",
+        "en": "Entrepreneurship & Web"
+      },
+      "title": {
+        "fr": "RudyLink — Nutrition & Knowledge",
+        "en": "RudyLink — Nutrition & Knowledge"
+      },
+      "description": {
+        "fr": "Ma micro-entreprise : une application de nutrition en production, avec abonnements et appli Android, et une base de connaissances de plus de 2 200 pages. Conçues, développées, hébergées et exploitées seul.",
+        "en": "My own business: a nutrition app in production, with subscriptions and an Android app, and a knowledge base of over 2,200 pages. Designed, built, hosted and run on my own."
+      },
+      "modal": "modal9"
+    },
+    "category": {
+      "fr": "Entrepreneuriat & Web",
+      "en": "Entrepreneurship & Web"
+    },
+    "title": {
+      "fr": "RudyLink — Nutrition & Knowledge",
+      "en": "RudyLink — Nutrition & Knowledge"
+    },
+    "subtitle": {
+      "fr": "RudyLink est ma micro-entreprise. J'y conçois, développe, héberge et exploite seul deux produits web : <strong>RudyLink Nutrition</strong>, une application de recettes et de planning des repas en production, et <strong>RudyLink Knowledge</strong>, une base de connaissances de plus de 2 200 pages.",
+      "en": "RudyLink is my own micro-business. I design, build, host and run two web products on my own: <strong>RudyLink Nutrition</strong>, a recipe and meal-planning app in production, and <strong>RudyLink Knowledge</strong>, a knowledge base of over 2,200 pages."
+    },
+    "cover": "assets/projects/rudylink/cover.jpg",
+    "sections": [
+      {
+        "title": {
+          "fr": "Le projet",
+          "en": "The project"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "J'ai créé RudyLink en 2026 pour aller au bout d'une idée : construire des produits utilisés par de vrais utilisateurs, et en porter <strong>toute la responsabilité</strong>. Je m'occupe du produit, du code, de l'infrastructure, de la sécurité, de la conformité (RGPD, mentions légales) et de la mise en production. C'est aussi là que j'applique, en conditions réelles, ce que j'apprends en réseau et en cybersécurité.",
+            "en": "I founded RudyLink in 2026 to follow an idea all the way through: build products used by real people, and own <strong>the whole responsibility</strong> for them. I handle the product, the code, the infrastructure, security, compliance (GDPR, legal notices) and production releases. It is also where I apply, for real, what I learn in networking and cybersecurity."
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "RudyLink Nutrition",
+          "en": "RudyLink Nutrition"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Recettes avec calories et macros, planning des repas de la semaine, objectifs personnalisés et liste de courses avec son prix estimé. En ligne sur <a href=\"https://nutrition.rudylink.eu\" target=\"_blank\" rel=\"noopener\">nutrition.rudylink.eu</a> et sur le Play Store.",
+            "en": "Recipes with calories and macros, a weekly meal plan, personalised goals and a shopping list with its estimated price. Live at <a href=\"https://nutrition.rudylink.eu\" target=\"_blank\" rel=\"noopener\">nutrition.rudylink.eu</a> and on the Play Store."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Plus de 1 000 recettes consultables <strong>sans compte et hors ligne</strong> : le service worker garde le catalogue, la recherche et la liste de courses se calculent sur l'appareil",
+                "en": "Over 1,000 recipes available <strong>without an account and offline</strong>: the service worker keeps the catalogue, and search and the shopping list are computed on the device"
+              },
+              {
+                "fr": "Besoins caloriques (Mifflin-St Jeor), objectif de poids, suivi des pesées et suggestions de recettes par <strong>heuristiques déterministes</strong> (goûts, besoins, variété, régime)",
+                "en": "Calorie needs (Mifflin-St Jeor), weight goal, weigh-in tracking and recipe suggestions from <strong>deterministic heuristics</strong> (tastes, needs, variety, diet)"
+              },
+              {
+                "fr": "Données ouvertes : table <strong>Ciqual</strong> de l'Anses, <strong>Open Food Facts</strong> pour le scan de codes-barres, <strong>Open Prices</strong> pour le prix des courses",
+                "en": "Open data: the Anses <strong>Ciqual</strong> table, <strong>Open Food Facts</strong> for barcode scanning, <strong>Open Prices</strong> for grocery prices"
+              },
+              {
+                "fr": "Abonnements <strong>Stripe</strong> (Checkout, portail client, webhooks idempotents) et analyse de plat par IA, limitée à 5 par jour",
+                "en": "<strong>Stripe</strong> subscriptions (Checkout, customer portal, idempotent webhooks) and AI meal scanning, capped at 5 per day"
+              },
+              {
+                "fr": "Application Android publiée sur le <strong>Play Store</strong> (TWA), construite et envoyée par GitHub Actions",
+                "en": "Android app published on the <strong>Play Store</strong> (TWA), built and shipped by GitHub Actions"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "src": "assets/projects/rudylink/catalogue.jpg",
+                "alt": "Catalogue de recettes de RudyLink Nutrition",
+                "caption": {
+                  "fr": "Le catalogue : calories, protéines et temps de chaque recette",
+                  "en": "The catalogue: calories, protein and time for each recipe"
+                }
+              },
+              {
+                "src": "assets/projects/rudylink/courses.jpg",
+                "alt": "Liste de courses chiffrée",
+                "caption": {
+                  "fr": "La liste de courses, additionnée et chiffrée",
+                  "en": "The shopping list, totalled and priced"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "RudyLink Knowledge",
+          "en": "RudyLink Knowledge"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Une base de connaissances en français, sur <strong>knowledge.rudylink.eu</strong>, derrière une connexion : plus de 2 200 pages, du CCNA et du CCNP au cloud, à la cybersécurité et au SOC, que j'enrichis au fil de mes cours et certifications.",
+            "en": "A French-language knowledge base at <strong>knowledge.rudylink.eu</strong>, behind a login: over 2,200 pages, from CCNA and CCNP to cloud, cybersecurity and SOC, which I grow alongside my courses and certifications."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Site <strong>Astro</strong> + MDX, recherche plein texte (Pagefind)",
+                "en": "<strong>Astro</strong> + MDX site, full-text search (Pagefind)"
+              },
+              {
+                "fr": "Service d'authentification <strong>FastAPI</strong> appelé par Caddy (<code>forward_auth</code>) : rôles lecteur, éditeur et administrateur, validation des inscriptions",
+                "en": "<strong>FastAPI</strong> authentication service called by Caddy (<code>forward_auth</code>): reader, editor and admin roles, sign-up approval"
+              },
+              {
+                "fr": "Éditeur de pages dans le navigateur, avec des propositions de modification validées par un administrateur",
+                "en": "In-browser page editor, with edit proposals approved by an administrator"
+              },
+              {
+                "fr": "QCM, simulateur d'examen et flashcards en <strong>répétition espacée</strong> (Leitner)",
+                "en": "Quizzes, an exam simulator and <strong>spaced-repetition</strong> flashcards (Leitner)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Infrastructure & exploitation",
+          "en": "Infrastructure & operations"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Tout tourne sur un VPS Debian en <strong>Docker Compose</strong>, derrière Cloudflare et Caddy. La production est en direct : chaque changement doit passer sans coupure.",
+            "en": "Everything runs on a Debian VPS with <strong>Docker Compose</strong>, behind Cloudflare and Caddy. Production is live: every change has to ship without downtime."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Administration uniquement par <strong>Tailscale</strong> : le SSH n'est pas exposé sur Internet",
+                "en": "Administration over <strong>Tailscale</strong> only: SSH is not exposed to the internet"
+              },
+              {
+                "fr": "Supervision <strong>Grafana, Loki, Prometheus et Alloy</strong>, enrichissement GeoIP, comptes PostgreSQL en lecture seule pour les tableaux de bord",
+                "en": "<strong>Grafana, Loki, Prometheus and Alloy</strong> monitoring, GeoIP enrichment, read-only PostgreSQL accounts for dashboards"
+              },
+              {
+                "fr": "Sauvegardes <strong>restic</strong> chiffrées sur le VPS, envoyées vers mon homelab Proxmox (données sur le NAS), restauration testée",
+                "en": "<strong>restic</strong> backups encrypted on the VPS, sent to my Proxmox homelab (data on the NAS), restore tested"
+              },
+              {
+                "fr": "Une issue, une branche, une pull request ; migrations de base <strong>non bloquantes</strong> pour ne jamais couper le service",
+                "en": "One issue, one branch, one pull request; <strong>non-blocking</strong> database migrations so the service never goes down"
+              },
+              {
+                "fr": "RGPD : suppression de compte, purge planifiée des données, journaux à durée limitée",
+                "en": "GDPR: account deletion, scheduled data purges, time-limited logs"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "src": "assets/projects/rudylink/architecture.png",
+                "alt": "Architecture de l'infrastructure RudyLink",
+                "caption": {
+                  "fr": "Architecture : Cloudflare, Caddy, applications, supervision et sauvegardes hors site",
+                  "en": "Architecture: Cloudflare, Caddy, apps, monitoring and off-site backups"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Compétences mobilisées",
+          "en": "Skills Applied"
+        },
+        "blocks": [
+          {
+            "type": "skills",
+            "items": [
+              {
+                "title": {
+                  "fr": "Entrepreneuriat",
+                  "en": "Entrepreneurship"
+                },
+                "text": {
+                  "fr": "Créer une micro-entreprise, prioriser un backlog, publier sur le Play Store, suivre l'acquisition",
+                  "en": "Starting a micro-business, prioritising a backlog, publishing on the Play Store, tracking acquisition"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Full-stack",
+                  "en": "Full-stack"
+                },
+                "text": {
+                  "fr": "FastAPI, PostgreSQL, React 19, PWA hors ligne, Astro",
+                  "en": "FastAPI, PostgreSQL, React 19, offline PWA, Astro"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Exploitation",
+                  "en": "Operations"
+                },
+                "text": {
+                  "fr": "Docker, Caddy, Cloudflare, supervision, sauvegardes, CI/CD",
+                  "en": "Docker, Caddy, Cloudflare, monitoring, backups, CI/CD"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Sécurité",
+                  "en": "Security"
+                },
+                "text": {
+                  "fr": "Authentification, sessions, paiements, accès d’administration, RGPD",
+                  "en": "Authentication, sessions, payments, admin access, GDPR"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "docs": [],
+    "tags": [
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "Astro",
+      "Docker",
+      "Caddy",
+      "Stripe",
+      "Grafana",
+      "Tailscale",
+      "PWA"
+    ]
+  },
+  {
+    "card": {
+      "image": "assets/projects/reseau-marseille/architecture.png",
+      "category": {
+        "fr": "Réseaux & Gestion de projet",
+        "en": "Networking & Project Management"
+      },
+      "title": {
+        "fr": "Réseau du site de Marseille",
+        "en": "Marseille Site Network"
+      },
+      "description": {
+        "fr": "Projet de BUT 3, en cours : concevoir le réseau complet du bâtiment de l'IUT à Luminy. Chef de projet d'une équipe de quatre, jumeau GNS3 de 155 nœuds et outil de gestion de projet développé pour l'équipe.",
+        "en": "Year-3 project, in progress: designing the full network of the IUT building in Luminy. Project lead of a team of four, a 155-node GNS3 twin and a project-management tool built for the team."
+      },
+      "modal": "modal10"
+    },
+    "category": {
+      "fr": "Réseaux & Gestion de projet",
+      "en": "Networking & Project Management"
+    },
+    "title": {
+      "fr": "Réseau du site de Marseille",
+      "en": "Marseille Site Network"
+    },
+    "subtitle": {
+      "fr": "Concevoir le réseau complet du bâtiment de l'IUT à Luminy, relié à un site jumeau, dans le rôle d'une SS2I de conseil réseau. Je suis <strong>chef de projet</strong> d'une équipe de quatre, et j'ai développé <strong>GesTT</strong>, l'outil de gestion de projet de l'équipe. Projet en cours.",
+      "en": "Designing the full network of the IUT building in Luminy, linked to a twin site, in the role of a network consulting firm. I am the <strong>project lead</strong> of a team of four, and I built <strong>GesTT</strong>, the team's project-management tool. Work in progress."
+    },
+    "cover": "assets/projects/reseau-marseille/architecture.png",
+    "sections": [
+      {
+        "title": {
+          "fr": "Contexte",
+          "en": "Context"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Projet de BUT 3 (gestion de projet, R5.08) : 21 points de cahier des charges, de l'architecture physique au chiffrage, à rendre avec un rapport technique, une maquette, un site web, un journal de bord et une vidéo en anglais. Le groupe joue <strong>RudyLink Infrastructure</strong>, branche conseil (fictive) de ma micro-entreprise.",
+            "en": "Year-3 project (project management, R5.08): 21 specification items, from physical architecture to costing, delivered with a technical report, a lab model, a website, a project log and a video in English. The team plays <strong>RudyLink Infrastructure</strong>, the (fictional) consulting branch of my own business."
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Architecture",
+          "en": "Architecture"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Une architecture hiérarchique en couches (bordure, cœur, distribution, accès), redondante à chaque niveau.",
+            "en": "A layered hierarchical design (edge, core, distribution, access), redundant at every level."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Double accès opérateur (RENATER et un FAI commercial), routeurs de bordure en <strong>iBGP</strong> avec annonce conditionnelle",
+                "en": "Dual ISP uplinks (RENATER and a commercial ISP), edge routers in <strong>iBGP</strong> with conditional advertisement"
+              },
+              {
+                "fr": "Deux étages de pare-feu en haute disponibilité : <strong>FortiGate</strong> en externe, <strong>Stormshield</strong> en interne",
+                "en": "Two firewall tiers in high availability: <strong>FortiGate</strong> outside, <strong>Stormshield</strong> inside"
+              },
+              {
+                "fr": "Cœur et distribution en <strong>StackWise Virtual</strong>, agrégats LACP multi-châssis, contrôleurs Wi-Fi en HA SSO",
+                "en": "Core and distribution in <strong>StackWise Virtual</strong>, multi-chassis LACP bundles, Wi-Fi controllers in HA SSO"
+              },
+              {
+                "fr": "DMZ, datacenter et administration virtualisés sur des clusters <strong>Proxmox</strong> (ZFS, témoin de quorum), poste d'administration dédié (PAW)",
+                "en": "DMZ, datacenter and management virtualised on <strong>Proxmox</strong> clusters (ZFS, quorum witness), dedicated admin workstation (PAW)"
+              },
+              {
+                "fr": "Plan d'adressage IPv4/IPv6 et VLAN tirés d'une source unique : les schémas L2/L3 sont générés par script",
+                "en": "IPv4/IPv6 addressing and VLAN plan from a single source of truth: L2/L3 diagrams are generated by script"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Maquettes GNS3",
+          "en": "GNS3 models"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Un jumeau de l'infrastructure dans GNS3 : <strong>155 nœuds et 250 liens</strong>, un nœud par équipement physique (routeurs et switchs Cisco IOU, pare-feu, serveurs, postes, téléphones, caméras, bornes Wi-Fi). En complément, deux TP de maquette du LAN à deux switchs de cœur : une version GNS3 avec Cisco IOU, et une version containerlab/FRR dont le corrigé est vérifié par script.",
+            "en": "A twin of the infrastructure in GNS3: <strong>155 nodes and 250 links</strong>, one node per physical device (Cisco IOU routers and switches, firewalls, servers, PCs, phones, cameras, access points). On top of that, two LAN lab guides with two core switches: a GNS3 version with Cisco IOU, and a containerlab/FRR version whose answer key is checked by script."
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "src": "assets/projects/reseau-marseille/gns3-infra.png",
+                "alt": "Topologie GNS3 complète",
+                "caption": {
+                  "fr": "Jumeau GNS3 : 155 nœuds, 250 liens",
+                  "en": "GNS3 twin: 155 nodes, 250 links"
+                }
+              },
+              {
+                "src": "assets/projects/reseau-marseille/maquette-lan.png",
+                "alt": "Maquette GNS3 du LAN",
+                "caption": {
+                  "fr": "Maquette du LAN à deux switchs de cœur",
+                  "en": "LAN model with two core switches"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Audit, conformité & chiffrage",
+          "en": "Audit, compliance & costing"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Audit de la version 1 le 15/11/2026 : 9 constats, tous traités dans la version 2",
+                "en": "Audit of version 1 on 15/11/2026: 9 findings, all addressed in version 2"
+              },
+              {
+                "fr": "Référentiel des guides de l'<strong>ANSSI</strong> applicables, relié à chaque point du cahier des charges",
+                "en": "Map of the applicable <strong>ANSSI</strong> guidelines, linked to each specification item"
+              },
+              {
+                "fr": "Plan de câblage et étude Wi-Fi (RSSI) générés à partir des plans du bâtiment",
+                "en": "Cabling plan and Wi-Fi (RSSI) survey generated from the building plans"
+              },
+              {
+                "fr": "Chiffrage : 606 k€ HT d'investissement, 881 k€ sur 5 ans ; étude énergie (onduleurs, climatisation, PUE)",
+                "en": "Costing: €606k (excl. VAT) capex, €881k over 5 years; energy study (UPS, cooling, PUE)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "GesTT — piloter l’équipe",
+          "en": "GesTT — running the team"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Pour piloter le projet, j'ai développé <strong>GesTT</strong>, un outil de gestion de projet auto-hébergé : comptes, Kanban, Gantt, tableau de bord, historique de chaque modification, et comptes enseignants en lecture et commentaire seulement.",
+            "en": "To run the project, I built <strong>GesTT</strong>, a self-hosted project-management tool: accounts, Kanban, Gantt, dashboard, a history of every change, and teacher accounts limited to reading and commenting."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Back-end <strong>Express + Prisma</strong>, validation <strong>zod</strong>, helmet, limitation de débit ; session en cookie HttpOnly, Secure, SameSite=Strict",
+                "en": "<strong>Express + Prisma</strong> back end, <strong>zod</strong> validation, helmet, rate limiting; HttpOnly, Secure, SameSite=Strict session cookie"
+              },
+              {
+                "fr": "Front-end React : Kanban par axe ou par statut, fiches de tâche, liens directs, raccourcis clavier",
+                "en": "React front end: Kanban by area or status, task sheets, deep links, keyboard shortcuts"
+              },
+              {
+                "fr": "Les 21 points du cahier des charges préchargés, avec leurs dates, leurs étapes et le dossier du dépôt",
+                "en": "The 21 specification items preloaded, with dates, steps and their repository folder"
+              },
+              {
+                "fr": "Serveur <strong>MCP</strong> en lecture seule pour interroger l'avancement depuis un assistant IA",
+                "en": "Read-only <strong>MCP</strong> server to query progress from an AI assistant"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Compétences mobilisées",
+          "en": "Skills Applied"
+        },
+        "blocks": [
+          {
+            "type": "skills",
+            "items": [
+              {
+                "title": {
+                  "fr": "Gestion de projet",
+                  "en": "Project management"
+                },
+                "text": {
+                  "fr": "Chef de projet d'une équipe de quatre : planning, répartition, suivi, audit",
+                  "en": "Leading a team of four: planning, task split, tracking, audit"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Architecture réseau",
+                  "en": "Network design"
+                },
+                "text": {
+                  "fr": "Conception hiérarchique, redondance, BGP, pare-feu en HA, VLAN, IPv6",
+                  "en": "Hierarchical design, redundancy, BGP, HA firewalls, VLANs, IPv6"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Virtualisation",
+                  "en": "Virtualisation"
+                },
+                "text": {
+                  "fr": "GNS3 à 155 nœuds, Proxmox, containerlab",
+                  "en": "155-node GNS3, Proxmox, containerlab"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Développement",
+                  "en": "Development"
+                },
+                "text": {
+                  "fr": "Outil web full-stack, livrables générés par script",
+                  "en": "Full-stack web tool, script-generated deliverables"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "docs": [],
+    "tags": [
+      "Cisco",
+      "BGP",
+      "StackWise Virtual",
+      "FortiGate",
+      "Stormshield",
+      "Proxmox",
+      "GNS3",
+      "IPv6",
+      "ANSSI",
+      {
+        "fr": "Gestion de projet",
+        "en": "Project management"
+      }
+    ]
+  },
+  {
+    "card": {
+      "image": "assets/projects/maquette-natt/topologie.png",
+      "category": {
+        "fr": "Virtualisation & Pédagogie",
+        "en": "Virtualisation & Teaching"
+      },
+      "title": {
+        "fr": "Maquettes de TP virtualisées pour l'IUT",
+        "en": "Virtualised lab models for the IUT"
+      },
+      "description": {
+        "fr": "Des maquettes GNS3 construites pour mes enseignants, pour faire travailler les étudiants sur des architectures plus complexes. La première : un VPN IPsec NAT-T vers un firewall Stormshield virtuel, avec son guide.",
+        "en": "GNS3 lab models built for my teachers, so students can work on more complex architectures. The first one: an IPsec NAT-T VPN to a virtual Stormshield firewall, with its guide."
+      },
+      "modal": "modal11"
+    },
+    "category": {
+      "fr": "Virtualisation & Pédagogie",
+      "en": "Virtualisation & Teaching"
+    },
+    "title": {
+      "fr": "Maquettes de TP virtualisées pour l'IUT",
+      "en": "Virtualised lab models for the IUT"
+    },
+    "subtitle": {
+      "fr": "Pour mes enseignants, je construis des <strong>maquettes virtuelles</strong> qui permettent de faire travailler les étudiants sur des architectures plus complexes que celles de la salle de TP. La première reproduit entièrement sous GNS3 le TP « VPN IPsec NAT-T » du cursus <strong>Stormshield CSNE</strong>, avec un guide pour la monter et la distribuer.",
+      "en": "For my teachers, I build <strong>virtual lab models</strong> that let students work on more complex architectures than the lab room allows. The first one fully reproduces, in GNS3, the \"IPsec NAT-T VPN\" lab of the <strong>Stormshield CSNE</strong> curriculum, with a guide to build and distribute it."
+    },
+    "cover": "assets/projects/maquette-natt/topologie.png",
+    "sections": [
+      {
+        "title": {
+          "fr": "Le besoin",
+          "en": "The need"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Certains TP demandent un matériel que la salle n'a pas en nombre : firewalls, clients VPN, réseaux séparés par du NAT. En virtualisant toute l'architecture, chaque étudiant dispose de sa propre maquette sur son poste, et les enseignants peuvent proposer des topologies plus riches qu'avec le matériel physique.",
+            "en": "Some labs need equipment the room doesn't have enough of: firewalls, VPN clients, networks separated by NAT. By virtualising the whole architecture, each student gets their own model on their machine, and teachers can offer richer topologies than physical hardware allows."
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "La maquette VPN IPsec NAT-T",
+          "en": "The IPsec NAT-T VPN model"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Un PC <strong>Windows 11</strong> nomade, derrière un routeur Cisco qui fait du PAT, monte un tunnel <strong>IPsec IKEv2</strong> (client TheGreenBow) vers un firewall <strong>Stormshield SN310</strong> virtuel, et accède au serveur du réseau protégé. Le NAT entre les deux impose l'encapsulation UDP (<strong>NAT-T</strong>, port 4500) : c'est l'objet du TP.",
+            "en": "A roaming <strong>Windows 11</strong> PC, behind a Cisco router doing PAT, brings up an <strong>IPsec IKEv2</strong> tunnel (TheGreenBow client) to a virtual <strong>Stormshield SN310</strong> firewall and reaches the server on the protected network. The NAT in between forces UDP encapsulation (<strong>NAT-T</strong>, port 4500): that is the point of the lab."
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "src": "assets/projects/maquette-natt/gns3.png",
+                "alt": "Projet GNS3 de la maquette NAT-T",
+                "caption": {
+                  "fr": "Le projet dans GNS3",
+                  "en": "The project in GNS3"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Faire tourner un Stormshield dans GNS3",
+          "en": "Running a Stormshield in GNS3"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Conversion de la plateforme de lab Stormshield CSNx (OVA VirtualBox) en disques <strong>qcow2</strong> pour QEMU",
+                "en": "Converting the Stormshield CSNx lab platform (VirtualBox OVA) into <strong>qcow2</strong> disks for QEMU"
+              },
+              {
+                "fr": "Firewall démarré en « Amnesiac », sans aucun port : le SNS dérive son numéro de série de l'<strong>UUID SMBIOS</strong>. Forcer l'UUID d'origine dans les options QEMU lui rend son modèle, sa licence et ses ports",
+                "en": "Firewall booting as \"Amnesiac\" with no ports: the SNS derives its serial number from the <strong>SMBIOS UUID</strong>. Forcing the original UUID in the QEMU options restores its model, licence and ports"
+              },
+              {
+                "fr": "Windows 11 sous QEMU : UEFI (OVMF), <strong>TPM virtuel</strong> (swtpm), <code>-cpu host</code>",
+                "en": "Windows 11 on QEMU: UEFI (OVMF), <strong>virtual TPM</strong> (swtpm), <code>-cpu host</code>"
+              },
+              {
+                "fr": "Accès à l'interface web du firewall depuis le PC hôte par une <strong>interface TAP</strong> reliée à un nœud Cloud, en dehors du périmètre du TP",
+                "en": "Reaching the firewall web UI from the host through a <strong>TAP interface</strong> tied to a Cloud node, outside the lab's scope"
+              },
+              {
+                "fr": "Débogage IPsec de bout en bout : identités IKE, sélecteurs de trafic, routage retour",
+                "en": "End-to-end IPsec debugging: IKE identities, traffic selectors, return routing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Un guide pour les enseignants",
+          "en": "A guide for teachers"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "La maquette est livrée avec un guide de 11 pages : plan d'adressage, différences avec le sujet papier à signaler aux étudiants, création des nœuds, câblage, déroulé du TP adapté, vérifications (UDP 500 puis 4500) et tableau de dépannage des erreurs rencontrées pendant la mise au point.",
+            "en": "The model ships with an 11-page guide: addressing plan, differences from the paper handout to point out to students, node setup, cabling, the adapted lab steps, checks (UDP 500 then 4500) and a troubleshooting table of the errors hit during development."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Projet exporté en archive portable GNS3 (environ 1,5 Go), livré neutre : routeur vierge, firewall en configuration usine",
+                "en": "Project exported as a portable GNS3 archive (about 1.5 GB), delivered clean: blank router, factory-default firewall"
+              },
+              {
+                "fr": "Windows et TheGreenBow préinstallés conseillés, pour que la séance porte sur le VPN et pas sur l'installation",
+                "en": "Windows and TheGreenBow preinstalled recommended, so the session is about the VPN, not the install"
+              },
+              {
+                "fr": "Aide-mémoire et script de recréation des interfaces TAP pour lancer une séance en quelques minutes",
+                "en": "Cheat sheet and a TAP-recreation script to start a session in a few minutes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Compétences mobilisées",
+          "en": "Skills Applied"
+        },
+        "blocks": [
+          {
+            "type": "skills",
+            "items": [
+              {
+                "title": {
+                  "fr": "Virtualisation",
+                  "en": "Virtualisation"
+                },
+                "text": {
+                  "fr": "QEMU/KVM, GNS3, conversion OVA vers qcow2, UEFI et TPM virtuel",
+                  "en": "QEMU/KVM, GNS3, OVA to qcow2 conversion, UEFI and virtual TPM"
+                }
+              },
+              {
+                "title": {
+                  "fr": "VPN IPsec",
+                  "en": "IPsec VPN"
+                },
+                "text": {
+                  "fr": "IKEv2, NAT-T, PSK, identités IKE, sélecteurs de trafic",
+                  "en": "IKEv2, NAT-T, PSK, IKE identities, traffic selectors"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Stormshield",
+                  "en": "Stormshield"
+                },
+                "text": {
+                  "fr": "Firewall SNS virtuel, configuration et supervision des tunnels",
+                  "en": "Virtual SNS firewall, tunnel configuration and monitoring"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Transmission",
+                  "en": "Teaching"
+                },
+                "text": {
+                  "fr": "Documentation pas à pas, pensée pour des enseignants et des étudiants",
+                  "en": "Step-by-step documentation, written for teachers and students"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "docs": [],
+    "tags": [
+      "GNS3",
+      "QEMU / KVM",
+      "Stormshield SNS",
+      "IPsec IKEv2",
+      "NAT-T",
+      "Cisco IOU",
+      "TheGreenBow",
+      "Windows 11"
+    ]
+  },
+  {
+    "card": {
+      "image": "assets/projects/omniscientia/chaine.png",
+      "category": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity"
+      },
+      "title": {
+        "fr": "Omniscientia — coffre de secrets hors ligne",
+        "en": "Omniscientia — offline secrets vault"
+      },
+      "description": {
+        "fr": "SAÉ de BUT 3, en cours : faire entrer des fichiers dans un coffre hors ligne par une chaîne d'analyse, de décontamination et de diode à sens unique, sans que rien ne puisse en ressortir.",
+        "en": "Year-3 coursework, in progress: bringing files into an offline vault through scanning, decontamination and a one-way diode, without anything able to get back out."
+      },
+      "modal": "modal12"
+    },
+    "category": {
+      "fr": "Cybersécurité",
+      "en": "Cybersecurity"
+    },
+    "title": {
+      "fr": "Omniscientia — coffre de secrets hors ligne",
+      "en": "Omniscientia — offline secrets vault"
+    },
+    "subtitle": {
+      "fr": "Une chaîne de dépôt supervisée qui fait entrer des fichiers dans un <strong>coffre hors ligne</strong> : analyse, décontamination, diode à sens unique et rupture protocolaire, sans qu'aucune donnée ne puisse en ressortir. Je suis <strong>chef de projet</strong> d'une équipe de quatre. Projet en cours, soutenance en janvier 2027.",
+      "en": "A supervised intake chain that brings files into an <strong>offline vault</strong>: scanning, decontamination, a one-way diode and a protocol break, with no way for data to get back out. I am the <strong>project lead</strong> of a team of four. Work in progress, final review in January 2027."
+    },
+    "cover": "assets/projects/omniscientia/chaine.png",
+    "sections": [
+      {
+        "title": {
+          "fr": "Le besoin",
+          "en": "The need"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Client fictif : un centre hospitalier qui doit conserver hors ligne la sauvegarde de la racine de sa <strong>PKI</strong> et ses secrets critiques, sans les exposer au réseau et sans y introduire de logiciel malveillant. Le flux est <strong>entrant seulement</strong> : rien ne ressort du coffre par le réseau.",
+            "en": "Fictional client: a hospital that must keep the backup of its <strong>PKI</strong> root and its critical secrets offline, without exposing them to the network or letting malware in. The flow is <strong>inbound only</strong>: nothing leaves the vault over the network."
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "La chaîne",
+          "en": "The chain"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "<strong>portail</strong> : dépôt des fichiers en HTTPS, depuis la zone bureautique",
+                "en": "<strong>portal</strong>: HTTPS file drop, from the office network"
+              },
+              {
+                "fr": "<strong>sas</strong> : antivirus (ClamAV), règles <strong>YARA</strong>, type réel et empreintes, désarmement des PDF, puis validation par l'officier de sécurité",
+                "en": "<strong>airlock</strong>: antivirus (ClamAV), <strong>YARA</strong> rules, true file type and hashes, PDF disarming, then approval by the security officer"
+              },
+              {
+                "fr": "<strong>diode</strong> simulée : émission UDP à sens unique, sans aucun retour possible",
+                "en": "simulated <strong>diode</strong>: one-way UDP transmission, with no possible return path"
+              },
+              {
+                "fr": "<strong>passerelle</strong> : réception, puis rupture protocolaire par liaison série",
+                "en": "<strong>gateway</strong>: reception, then a protocol break over a serial link"
+              },
+              {
+                "fr": "<strong>coffre</strong> : aucune interface réseau, déchiffrement et contrôle des secrets, stockage chiffré et journalisé",
+                "en": "<strong>vault</strong>: no network interface, secret decryption and checks, encrypted and logged storage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Sécurité & traçabilité",
+          "en": "Security & traceability"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Secrets chiffrés par le déposant avec la clé publique du coffre (<strong>age</strong>) : le portail et le sas ne voient jamais un secret en clair",
+                "en": "Secrets encrypted by the depositor with the vault's public key (<strong>age</strong>): the portal and airlock never see a secret in clear"
+              },
+              {
+                "fr": "Trois verdicts : accepté, accepté après désarmement (PDF reconstruit sans JavaScript ni pièce jointe), refusé et mis en quarantaine",
+                "en": "Three verdicts: accepted, accepted after disarming (PDF rebuilt without JavaScript or attachments), rejected and quarantined"
+              },
+              {
+                "fr": "Identifiant de transfert séquentiel et deux empreintes <strong>SHA-256</strong> par fichier ; la diode interdisant tout renvoi, l'émission est redondante et le coffre signale les identifiants manquants",
+                "en": "Sequential transfer ID and two <strong>SHA-256</strong> hashes per file; since the diode forbids any resend, transmission is redundant and the vault flags missing IDs"
+              },
+              {
+                "fr": "Application de supervision déployée deux fois : vue bureau sur le portail, vue complète sur le coffre",
+                "en": "Monitoring app deployed twice: office view on the portal, full view on the vault"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Pilotage",
+          "en": "Project management"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Projet mené comme en entreprise sur la forge GitLab de l'université : note de cadrage, cahier des charges, tickets rattachés à des jalons, une branche et une merge request relue par ticket, tests en intégration continue, versions v0.1 à v1.0.",
+            "en": "Run like a company project on the university's GitLab: scoping note, specifications, tickets tied to milestones, one branch and one reviewed merge request per ticket, CI tests, versions v0.1 to v1.0."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Chef de projet : cadrage du besoin, organisation, plan des jalons, répartition des lots",
+                "en": "Project lead: scoping, organisation, milestone plan, work split"
+              },
+              {
+                "fr": "Premier lot développé : le coffre (réception par liaison série, contrôle, stockage chiffré)",
+                "en": "First work package built: the vault (serial reception, checks, encrypted storage)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Compétences mobilisées",
+          "en": "Skills Applied"
+        },
+        "blocks": [
+          {
+            "type": "skills",
+            "items": [
+              {
+                "title": {
+                  "fr": "Sécurité",
+                  "en": "Security"
+                },
+                "text": {
+                  "fr": "Défense en profondeur, diode, décontamination, guides ANSSI",
+                  "en": "Defence in depth, data diode, decontamination, ANSSI guidelines"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Cryptographie",
+                  "en": "Cryptography"
+                },
+                "text": {
+                  "fr": "age, SHA-256, protection de la racine d’une PKI",
+                  "en": "age, SHA-256, protecting a PKI root"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Python",
+                  "en": "Python"
+                },
+                "text": {
+                  "fr": "FastAPI, yara-python, clamd, pyserial, pytest",
+                  "en": "FastAPI, yara-python, clamd, pyserial, pytest"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Gestion de projet",
+                  "en": "Project management"
+                },
+                "text": {
+                  "fr": "GitLab, jalons, merge requests relues, intégration continue",
+                  "en": "GitLab, milestones, reviewed merge requests, CI"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "docs": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "ClamAV",
+      "YARA",
+      "age",
+      {
+        "fr": "Diode",
+        "en": "Data diode"
+      },
+      "SHA-256",
+      "PKI",
+      "GitLab CI"
+    ]
+  },
+  {
+    "card": {
+      "image": "assets/projects/homelab/architecture.png",
+      "category": {
+        "fr": "Systèmes & Réseaux",
+        "en": "Systems & Networking"
+      },
+      "title": {
+        "fr": "Homelab — Proxmox, NAS & accès distant",
+        "en": "Homelab — Proxmox, NAS & remote access"
+      },
+      "description": {
+        "fr": "Mon infrastructure à la maison : Proxmox et conteneurs LXC, NAS, accès distant par Tailscale avec des règles testées, une appli de bureau en Rust pour tout piloter, et Nomad, le client web de mon serveur multimédia.",
+        "en": "My home infrastructure: Proxmox and LXC containers, a NAS, remote access over Tailscale with tested rules, a Rust desktop app to run it all, and Nomad, the web client for my media server."
+      },
+      "modal": "modal13"
+    },
+    "category": {
+      "fr": "Systèmes & Réseaux",
+      "en": "Systems & Networking"
+    },
+    "title": {
+      "fr": "Homelab — Proxmox, NAS & accès distant",
+      "en": "Homelab — Proxmox, NAS & remote access"
+    },
+    "subtitle": {
+      "fr": "Mon infrastructure à la maison : un hôte <strong>Proxmox</strong> qui fait tourner mes services en conteneurs, un NAS pour les données, un accès distant par <strong>Tailscale</strong> sans aucun port ouvert, <strong>Homelab Hub</strong>, l'application de bureau qui pilote le tout, et <strong>Nomad</strong>, le client web de mon serveur multimédia.",
+      "en": "My home infrastructure: a <strong>Proxmox</strong> host running my services in containers, a NAS for data, remote access over <strong>Tailscale</strong> with no open ports, <strong>Homelab Hub</strong>, the desktop app that runs it all, and <strong>Nomad</strong>, the web client for my media server."
+    },
+    "cover": "assets/projects/homelab/architecture.png",
+    "sections": [
+      {
+        "title": {
+          "fr": "Architecture",
+          "en": "Architecture"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Un hôte <strong>Proxmox VE</strong> toujours allumé fait tourner chaque service dans son propre conteneur <strong>LXC</strong> Debian : le serveur multimédia, Nomad, Mandrix (un réseau social privé entre amis) et le serveur de sauvegarde de RudyLink. Les données sont sur un <strong>NAS</strong> exporté en NFS, monté par l'hôte puis dans les conteneurs avec un mappage d'UID (<code>lxc.idmap</code>).",
+            "en": "An always-on <strong>Proxmox VE</strong> host runs each service in its own Debian <strong>LXC</strong> container: the media server, Nomad, Mandrix (a private social network for friends) and RudyLink's backup server. Data lives on a <strong>NAS</strong> exported over NFS, mounted by the host and then into containers with UID mapping (<code>lxc.idmap</code>)."
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Accès distant & cloisonnement",
+          "en": "Remote access & segmentation"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "L'hôte Proxmox sert de <strong>subnet router Tailscale</strong> : le réseau de la maison est joignable depuis mes appareils, <strong>sans aucun port ouvert</strong> sur la box",
+                "en": "The Proxmox host acts as a <strong>Tailscale subnet router</strong>: the home network is reachable from my devices <strong>without a single open port</strong> on the router"
+              },
+              {
+                "fr": "Politique d'accès (ACL) écrite et <strong>testée</strong> : les serveurs étiquetés <code>tag:homelab</code> ne joignent que leurs voisins, le VPS RudyLink seulement son serveur de sauvegarde, un invité seulement Nomad en HTTPS. Tailscale refuse toute modification qui casse ces tests",
+                "en": "Access policy (ACL) written and <strong>tested</strong>: servers tagged <code>tag:homelab</code> only reach each other, the RudyLink VPS only its backup server, a guest only Nomad over HTTPS. Tailscale rejects any change that breaks these tests"
+              },
+              {
+                "fr": "Nomad partagé à des proches par invitation, sans leur ouvrir le reste du réseau",
+                "en": "Nomad shared with friends and family by invitation, without opening the rest of the network to them"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Exploitation & fiabilité",
+          "en": "Operations & reliability"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "<strong>nas-power</strong> : le NAS s'éteint la nuit et se réveille par <strong>Wake-on-LAN</strong>. Un marqueur de « veille voulue » empêche la surveillance de le relancer ; au réveil, le script attend le partage NFS puis les services qui en dépendent",
+                "en": "<strong>nas-power</strong>: the NAS sleeps at night and wakes up over <strong>Wake-on-LAN</strong>. An \"intended sleep\" marker stops monitoring from restarting it; on wake-up, the script waits for the NFS share and then the services that depend on it"
+              },
+              {
+                "fr": "Côté NAS, un minuteur relance le serveur NFS dès que le volume est monté ; sa clé SSH vers l'hôte est limitée à une seule commande",
+                "en": "On the NAS, a timer restarts the NFS server as soon as the volume is mounted; its SSH key to the host is restricted to a single command"
+              },
+              {
+                "fr": "Un watchdog surveille les services, réveille le NAS après une panne et envoie une alerte",
+                "en": "A watchdog monitors the services, wakes the NAS after a failure and sends an alert"
+              },
+              {
+                "fr": "Incident réel : pool <strong>LVM thin</strong> plein à 100 % pendant une construction Docker, conteneurs passés en lecture seule. Diagnostic, réparation, puis nettoyage systématique après chaque déploiement (<code>pct fstrim</code>) et seuil de vigilance",
+                "en": "Real incident: <strong>LVM thin</strong> pool 100% full during a Docker build, containers forced read-only. Diagnosis, repair, then systematic clean-up after each deployment (<code>pct fstrim</code>) and a warning threshold"
+              },
+              {
+                "fr": "Sauvegardes : dumps quotidiens des bases et copie hors site des sauvegardes chiffrées du VPS RudyLink",
+                "en": "Backups: daily database dumps and an off-site copy of the RudyLink VPS's encrypted backups"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Homelab Hub",
+          "en": "Homelab Hub"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Une application de bureau que j'ai écrite en <strong>Rust</strong> avec <strong>Tauri 2</strong> pour piloter tout le homelab depuis mon PC.",
+            "en": "A desktop app I wrote in <strong>Rust</strong> with <strong>Tauri 2</strong> to run the whole homelab from my PC."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Découverte des machines à partir de Tailscale, de <code>~/.ssh/config</code> (ProxyJump compris) et des conteneurs Proxmox",
+                "en": "Host discovery from Tailscale, <code>~/.ssh/config</code> (ProxyJump included) and Proxmox containers"
+              },
+              {
+                "fr": "Supervision en continu, notifications et icône dans la zone de notification",
+                "en": "Continuous monitoring, notifications and a system-tray icon"
+              },
+              {
+                "fr": "Terminal intégré (xterm.js sur un pseudo-terminal) pour ouvrir une session SSH ou entrer dans un conteneur en un clic",
+                "en": "Built-in terminal (xterm.js on a pseudo-terminal) to open an SSH session or enter a container in one click"
+              },
+              {
+                "fr": "Veille et réveil du NAS en un bouton ; état du VPS lu par l'API OVHcloud, identifiants rangés dans le trousseau du système",
+                "en": "One-button NAS sleep and wake; VPS status read from the OVHcloud API, credentials kept in the system keyring"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Nomad — le client multimédia",
+          "en": "Nomad — the media client"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "fr": "Nomad est une <strong>PWA</strong> que j'ai développée pour profiter de mon serveur multimédia depuis le téléphone, à la maison comme en déplacement : films, séries et musique, installable sur l'écran d'accueil, avec un mode voiture et les commandes au volant (CarPlay, Android Auto) grâce à <code>navigator.mediaSession</code>.",
+            "en": "Nomad is a <strong>PWA</strong> I built to enjoy my media server from my phone, at home or on the move: films, shows and music, installable on the home screen, with a car mode and steering-wheel controls (CarPlay, Android Auto) through <code>navigator.mediaSession</code>."
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "fr": "Passerelle <strong>Express</strong> devant le serveur multimédia : flux avec requêtes <code>Range</code>, transcodage HLS accéléré par l'iGPU, reprise de lecture synchronisée",
+                "en": "<strong>Express</strong> gateway in front of the media server: streams with <code>Range</code> requests, iGPU-accelerated HLS transcoding, synced playback progress"
+              },
+              {
+                "fr": "Performances sur mobile : vignettes WebP (−96 % de données), cache disque avec ETag, cache mémoire côté serveur (API de 220 ms à 1,2 ms) et côté client, bundle découpé",
+                "en": "Mobile performance: WebP thumbnails (−96% data), disk cache with ETag, in-memory caching on the server (API from 220 ms to 1.2 ms) and on the client, split bundle"
+              },
+              {
+                "fr": "Recherche tolérante aux fautes de frappe (distance de Damerau-Levenshtein) sur un index en mémoire de toute la bibliothèque",
+                "en": "Typo-tolerant search (Damerau-Levenshtein distance) over an in-memory index of the whole library"
+              },
+              {
+                "fr": "CI GitHub Actions sur chaque pull request, puis <strong>déploiement continu</strong> par un runner auto-hébergé dans le conteneur : sauvegarde, installation, contrôle de santé, et <strong>retour automatique</strong> à la version précédente si le service ne répond plus",
+                "en": "GitHub Actions CI on every pull request, then <strong>continuous deployment</strong> by a self-hosted runner in the container: backup, install, health check, and <strong>automatic rollback</strong> to the previous version if the service stops responding"
+              },
+              {
+                "fr": "Secrets hors du code, dans un fichier d'environnement lu par systemd (droits 600)",
+                "en": "Secrets kept out of the code, in an environment file read by systemd (mode 600)"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "src": "assets/projects/homelab/nomad.png",
+                "alt": "Architecture de Nomad",
+                "caption": {
+                  "fr": "Nomad : du téléphone au NAS, et sa chaîne de livraison continue",
+                  "en": "Nomad: from phone to NAS, and its continuous delivery pipeline"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "fr": "Compétences mobilisées",
+          "en": "Skills Applied"
+        },
+        "blocks": [
+          {
+            "type": "skills",
+            "items": [
+              {
+                "title": {
+                  "fr": "Virtualisation",
+                  "en": "Virtualisation"
+                },
+                "text": {
+                  "fr": "Proxmox VE, conteneurs LXC, LVM thin, NFS, mappage d’UID",
+                  "en": "Proxmox VE, LXC containers, LVM thin, NFS, UID mapping"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Réseau & sécurité",
+                  "en": "Networking & security"
+                },
+                "text": {
+                  "fr": "Tailscale, subnet router, ACL testées, Wake-on-LAN, clés SSH restreintes",
+                  "en": "Tailscale, subnet router, tested ACLs, Wake-on-LAN, restricted SSH keys"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Développement",
+                  "en": "Development"
+                },
+                "text": {
+                  "fr": "Rust et Tauri, TypeScript et React, Node.js et Express",
+                  "en": "Rust and Tauri, TypeScript and React, Node.js and Express"
+                }
+              },
+              {
+                "title": {
+                  "fr": "DevOps",
+                  "en": "DevOps"
+                },
+                "text": {
+                  "fr": "CI/CD, runner auto-hébergé, retour arrière automatique, systemd",
+                  "en": "CI/CD, self-hosted runner, automatic rollback, systemd"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "docs": [],
+    "tags": [
+      "Proxmox VE",
+      "LXC",
+      "Tailscale",
+      "NFS",
+      "Wake-on-LAN",
+      "Rust",
+      "Tauri",
+      "React",
+      "Express",
+      "GitHub Actions"
+    ]
   }
 ]
