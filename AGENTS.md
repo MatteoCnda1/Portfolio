@@ -20,6 +20,8 @@ l'état : `bash .ai/ctx.sh` (ou la commande `/handoff` sous Claude Code).
 ## 🧱 Stack
 - Front : **Astro** + **TypeScript** (`astro.config.mjs`, `src/`).
 - Build : `npm run build` (sortie `dist/`).
-- Déploiement : `Dockerfile` + `nginx.conf` (`docker-compose.yml`).
+- Déploiement : `Dockerfile` + `nginx.conf` (`docker-compose.yml`) sur le VPS, **automatique après chaque
+  fusion dans `main`** (minuteur `portfolio-deploy`, voir [`deploy/vps/README.md`](deploy/vps/README.md)).
+  Vercel ne sert que les prévisualisations : portfolio.rudylink.eu pointe vers le VPS.
 
 <!-- Ajoute ici les règles statiques du projet (workflow git, conventions, contraintes). -->

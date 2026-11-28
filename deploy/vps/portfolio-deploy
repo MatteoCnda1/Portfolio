@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# Déploie le portfolio sur le VPS dès que main avance sur GitHub.
+#
+# Lancé toutes les 2 minutes par portfolio-deploy.timer (voir README.md à côté) :
+#   1. git fetch ; rien à faire si le checkout est déjà au niveau d'origin/main ;
+#   2. avance en fast-forward, construit la nouvelle image, recrée le conteneur ;
+#   3. vérifie que nginx répond dans le conteneur.
+# Un build ou une vérification ratée remet l'image et le commit précédents (le site reste en
+# ligne) et note le commit fautif : il n'est pas retenté avant un nouveau commit sur main.
+#
+#   portfolio-deploy          déploie si main a avancé (minuteur)
+#   portfolio-deploy --force  reconstruit et redéploie, même sans nouveau commit
+#
+# Variable : PORTFOLIO_DIR, le checkout (défaut /opt/apps/portfolio/Portfolio).
+# L'état (verrou, dernier commit raté) est rangé dans .git/deploy : hors du dépôt et hors de
+# l'image Docker (.git est dans .dockerignore).
+set -euo pipefail
+
+BRANCH=main
+
+log() { echo "[portfolio-deploy] $*"; }
+
+healthy() {
+  local service=$1 i
+  for i in $(seq 1 15); do
+    docker compose exec -T "$service" wget -q -O /dev/null http://127.0.0.1/ 2>/dev/null && return 0
+    sleep 2
+  done
+  return 1
+}
+
+# Tout le travail est dans main() : bash lit la fonction en entier avant de l'exécuter,
+# une réinstallation du script pendant un déploiement ne le perturbe pas.
+main() {
+  cd "${PORTFOLIO_DIR:-/opt/apps/portfolio/Portfolio}"
+  local state
+  state="$(git rev-parse --git-dir)/deploy"
+  mkdir -p "$state"
+  exec 9>"$state/lock"
+  flock -n 9 || { log "un déploiement est déjà en cours"; exit 0; }
+
+  git fetch --quiet origin "$BRANCH"
+  local current target
+  current=$(git rev-parse HEAD)
+  target=$(git rev-parse "origin/$BRANCH")
+
+  if [ "${1:-}" != "--force" ]; then
+    [ "$current" = "$target" ] && exit 0
+    if [ "$(cat "$state/failed" 2>/dev/null)" = "$target" ]; then exit 0; fi
+  fi
+
+  if [ "$(git branch --show-current)" != "$BRANCH" ]; then
+    log "le checkout n'est pas sur $BRANCH : déploiement annulé"; exit 1
+  fi
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    log "modifications locales dans le checkout : déploiement annulé"; exit 1
+  fi
+
+  log "$(date -Is) ${current:0:7} -> ${target:0:7} : $(git log -1 --format=%s "$target")"
+  git merge --quiet --ff-only "$target"
+
+  local image service
+  image=$(docker compose config --images | head -1)
+  service=$(docker compose config --services | head -1)
+  # Image en service gardée de côté pour pouvoir revenir en arrière.
+  docker image inspect "$image" >/dev/null 2>&1 && docker tag "$image" "$image:previous"
+
+  if ! docker compose build --quiet; then
+    git reset --quiet --hard "$current"
+    echo "$target" > "$state/failed"
+    log "échec du build de ${target:0:7} : le site reste sur ${current:0:7}"; exit 1
+  fi
+
+  # Recréation forcée : Compose ne voit pas toujours qu'une image reconstruite a changé.
+  docker compose up -d --force-recreate
+  if ! healthy "$service"; then
+    docker tag "$image:previous" "$image"
+    docker compose up -d --force-recreate
+    git reset --quiet --hard "$current"
+    echo "$target" > "$state/failed"
+    log "${target:0:7} ne répond pas : retour à ${current:0:7}"; exit 1
+  fi
+
+  rm -f "$state/failed"
+  log "${target:0:7} en ligne"
+}
+
+main "$@"

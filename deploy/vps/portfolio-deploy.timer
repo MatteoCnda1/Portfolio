@@ -1,0 +1,9 @@
+[Unit]
+Description=Vérifie toutes les 2 minutes si le portfolio doit être redéployé
+
+[Timer]
+OnCalendar=*:0/2
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target
