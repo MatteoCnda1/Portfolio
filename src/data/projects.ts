@@ -29,11 +29,12 @@ interface Content {
   tags: Tag[];
 }
 
-export type Domain = 'network' | 'security' | 'embedded' | 'data';
+export type Domain = 'network' | 'security' | 'web' | 'embedded' | 'data';
 
 export const domains: { id: Domain; label: L10n }[] = [
   { id: 'network', label: { fr: 'Réseaux & systèmes', en: 'Networks & systems' } },
   { id: 'security', label: { fr: 'Sécurité', en: 'Security' } },
+  { id: 'web', label: { fr: 'Web & produit', en: 'Web & product' } },
   { id: 'embedded', label: { fr: 'Embarqué & IoT', en: 'Embedded & IoT' } },
   { id: 'data', label: { fr: 'Données & vision', en: 'Data & vision' } },
 ];
@@ -55,11 +56,46 @@ interface Meta {
 // Ordre = pertinence professionnelle : le plus récent et le plus technique d'abord.
 const meta: Meta[] = [
   {
+    modal: 'modal9', slug: 'rudylink',
+    context: { fr: 'Micro-entreprise · 2026 — auj.', en: 'Own business · 2026 — now' },
+    domains: ['web', 'network', 'security'],
+    image: 'assets/projects/rudylink/cover.jpg', fit: 'cover', position: '0% 50%',
+    short: { fr: 'RudyLink — Nutrition & Knowledge', en: 'RudyLink — Nutrition & Knowledge' },
+  },
+  {
+    modal: 'modal10', slug: 'reseau-site-marseille',
+    context: { fr: 'Projet BUT 3 · en cours', en: 'Year-3 project · in progress' },
+    domains: ['network', 'security'],
+    image: 'assets/projects/reseau-marseille/architecture.png', fit: 'contain',
+    short: { fr: 'Réseau du site de Marseille', en: 'Marseille site network' },
+  },
+  {
+    modal: 'modal11', slug: 'maquettes-tp-gns3',
+    context: { fr: 'Pour l’IUT · 2026', en: 'For the IUT · 2026' },
+    domains: ['network', 'security'],
+    image: 'assets/projects/maquette-natt/topologie.png', fit: 'contain',
+    short: { fr: 'Maquettes de TP — VPN IPsec NAT-T', en: 'Lab models — IPsec NAT-T VPN' },
+  },
+  {
     modal: 'modal8', slug: 'lab-kvm-bastion-teleport',
     context: { fr: 'Lab personnel', en: 'Personal lab' },
     domains: ['network', 'security'],
     image: 'assets/projects/ansible-lab/architecture.png', fit: 'contain',
     short: { fr: 'Lab KVM — Bastion, Ansible & Teleport', en: 'KVM Lab — Bastion, Ansible & Teleport' },
+  },
+  {
+    modal: 'modal13', slug: 'homelab',
+    context: { fr: 'Projet personnel · 2026', en: 'Personal project · 2026' },
+    domains: ['network', 'security', 'web'],
+    image: 'assets/projects/homelab/architecture.png', fit: 'contain',
+    short: { fr: 'Homelab — Proxmox, NAS & Nomad', en: 'Homelab — Proxmox, NAS & Nomad' },
+  },
+  {
+    modal: 'modal12', slug: 'omniscientia',
+    context: { fr: 'SAÉ 5.02 · en cours', en: 'Coursework · in progress' },
+    domains: ['security'],
+    image: 'assets/projects/omniscientia/chaine.png', fit: 'contain',
+    short: { fr: 'Omniscientia — coffre hors ligne', en: 'Omniscientia — offline vault' },
   },
   {
     modal: 'modal7', slug: 'stage-steami-ble',

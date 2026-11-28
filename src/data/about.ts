@@ -3,8 +3,8 @@ import type { L10n } from '@/i18n';
 /* Textes repris à l'identique de l'ancien aboutme.html, restructurés en blocs. */
 
 export const bio: L10n = {
-  fr: `Je m'appelle Mattéo Canada, étudiant en troisième année de BUT Réseaux et Télécommunications, parcours cybersécurité. Passionné par l'informatique, les réseaux et les nouvelles technologies, je combine rigueur, créativité et esprit d'analyse pour mener à bien mes projets. J'accorde une importance particulière à l'innovation et à la résolution de problèmes, des valeurs que je partage avec un univers qui m'inspire au quotidien : le sport automobile, et la Formule 1 en particulier.`,
-  en: `My name is Mattéo Canada, a third-year student in Networks and Telecommunications on the cybersecurity track. Passionate about IT, networks, and new technologies, I combine rigor, creativity, and analytical thinking to carry out my projects. I place great importance on innovation and problem-solving — values I share with a world that inspires me daily: motorsport, and Formula 1 in particular.`,
+  fr: `Je m'appelle Mattéo Canada, étudiant en troisième année de BUT Réseaux et Télécommunications, parcours cybersécurité, et micro-entrepreneur : avec RudyLink, je conçois, développe et héberge mes propres produits web. Passionné par l'informatique, les réseaux et les nouvelles technologies, je combine rigueur, créativité et esprit d'analyse pour mener à bien mes projets. J'accorde une importance particulière à l'innovation et à la résolution de problèmes, des valeurs que je partage avec un univers qui m'inspire au quotidien : le sport automobile, et la Formule 1 en particulier.`,
+  en: `My name is Mattéo Canada, a third-year student in Networks and Telecommunications on the cybersecurity track, and a micro-entrepreneur: with RudyLink, I design, build and host my own web products. Passionate about IT, networks, and new technologies, I combine rigor, creativity, and analytical thinking to carry out my projects. I place great importance on innovation and problem-solving — values I share with a world that inspires me daily: motorsport, and Formula 1 in particular.`,
 };
 
 export const origin: L10n = {
@@ -55,26 +55,35 @@ export const skills: SkillDomain[] = [
       fr: `Configuration d'infrastructure réseau, maîtrise des protocoles IPv4, IPv6, TCP/IP, mise en œuvre de NAT et PAT, routage dynamique avec OSPF et RIP et gestion des flux avec les ACL.`,
       en: `Network infrastructure configuration, proficient in IPv4, IPv6, TCP/IP protocols; implementation of NAT and PAT; dynamic routing with OSPF and RIP; traffic management using ACLs.`,
     },
-    tools: ['IPv4 / IPv6', 'TCP/IP', 'NAT · PAT', 'OSPF', 'RIP', 'ACL'],
-    projects: ['projet-integratif', 'supervision-dhcp', 'lab-kvm-bastion-teleport'],
+    tools: ['IPv4 / IPv6', 'TCP/IP', 'NAT · PAT', 'OSPF', 'BGP', 'ACL', 'IPsec'],
+    projects: ['reseau-site-marseille', 'maquettes-tp-gns3', 'projet-integratif', 'supervision-dhcp', 'lab-kvm-bastion-teleport'],
+  },
+  {
+    name: { fr: 'Sécurité', en: 'Security' },
+    text: {
+      fr: `Pare-feu Stormshield (CSNA, CSNE), VPN IPsec, segmentation et défense en profondeur, guides de l'ANSSI, et tests d'intrusion avec la préparation de la CPTS de Hack The Box.`,
+      en: `Stormshield firewalls (CSNA, CSNE), IPsec VPNs, segmentation and defence in depth, ANSSI guidelines, and penetration testing while working towards Hack The Box's CPTS.`,
+    },
+    tools: ['Stormshield', 'FortiGate', 'IPsec', 'YARA', 'Nmap', 'Burp Suite', 'Metasploit'],
+    projects: ['omniscientia', 'maquettes-tp-gns3', 'reseau-site-marseille', 'capture-the-flag'],
   },
   {
     name: { fr: 'Systèmes', en: 'Systems' },
     text: {
-      fr: `Administration de systèmes sous Linux, gestion des utilisateurs, services réseaux, sécurité de base.`,
-      en: `System administration under Linux, user management, network services, basic security.`,
+      fr: `Administration de systèmes sous Linux, virtualisation, conteneurs, services réseaux, supervision et sauvegardes.`,
+      en: `Linux system administration, virtualisation, containers, network services, monitoring and backups.`,
     },
-    tools: ['Linux', 'Debian', 'KVM / Libvirt', 'Ansible', 'Teleport'],
-    projects: ['lab-kvm-bastion-teleport', 'projet-integratif'],
+    tools: ['Linux', 'Debian', 'Proxmox', 'KVM / QEMU', 'GNS3', 'Docker', 'Tailscale', 'Ansible', 'Teleport'],
+    projects: ['rudylink', 'homelab', 'maquettes-tp-gns3', 'lab-kvm-bastion-teleport', 'projet-integratif'],
   },
   {
     name: { fr: 'Programmation', en: 'Programming' },
     text: {
-      fr: `Langages C, Python, HTML/CSS/JavaScript (Web), SQL (bases de données), développement d'applications Android.`,
-      en: `Languages: C, Python, HTML/CSS/JavaScript (Web), SQL (databases), Android app development.`,
+      fr: `Langages C, Python, TypeScript, Rust, SQL ; développement web full-stack (FastAPI, Express, React, Astro), applications de bureau (Tauri) et Android.`,
+      en: `Languages: C, Python, TypeScript, Rust, SQL; full-stack web development (FastAPI, Express, React, Astro), desktop apps (Tauri) and Android.`,
     },
-    tools: ['C', 'C++', 'Python', 'MicroPython', 'SQL', 'JavaScript', 'Android'],
-    projects: ['supervision-dhcp', 'analyse-donnees-twitter', 'vision-par-ordinateur'],
+    tools: ['C', 'C++', 'Python', 'TypeScript', 'Rust', 'FastAPI', 'React', 'SQL', 'Android'],
+    projects: ['rudylink', 'homelab', 'omniscientia', 'supervision-dhcp'],
   },
   {
     name: { fr: 'Électronique', en: 'Electronics' },
@@ -87,16 +96,17 @@ export const skills: SkillDomain[] = [
   },
 ];
 
-export type CertStatus = 'done' | 'prep';
+export type CertStatus = 'done' | 'ongoing' | 'prep';
 
 export const certifications: { name: string; detail: L10n; issuer: string; status: CertStatus; when?: L10n }[] = [
+  { name: 'Stormshield CSNE', detail: { fr: 'Certified Stormshield Network Expert', en: 'Certified Stormshield Network Expert' }, issuer: 'Stormshield', status: 'done', when: { fr: 'BUT 3', en: 'Year 3' } },
   { name: 'Stormshield CSNA', detail: { fr: 'Certified Stormshield Network Administrator', en: 'Certified Stormshield Network Administrator' }, issuer: 'Stormshield', status: 'done', when: { fr: 'BUT 2', en: 'Year 2' } },
   { name: 'CCNA 3', detail: { fr: 'Enterprise Networking, Security and Automation', en: 'Enterprise Networking, Security and Automation' }, issuer: 'Cisco', status: 'done' },
   { name: 'CCNA 2', detail: { fr: 'Switching, Routing and Wireless Essentials', en: 'Switching, Routing and Wireless Essentials' }, issuer: 'Cisco', status: 'done' },
   { name: 'CCNA 1', detail: { fr: 'Cisco Certified Network Associate', en: 'Cisco Certified Network Associate' }, issuer: 'Cisco', status: 'done', when: { fr: 'BUT 1', en: 'Year 1' } },
   { name: 'SecNumacadémie', detail: { fr: 'Certification cybersécurité de l’ANSSI', en: 'ANSSI cybersecurity certification' }, issuer: 'ANSSI', status: 'done' },
+  { name: 'HTB CPTS', detail: { fr: 'Certified Penetration Testing Specialist', en: 'Certified Penetration Testing Specialist' }, issuer: 'Hack The Box', status: 'ongoing' },
   { name: 'CCNP ENCOR', detail: { fr: 'Implementing and Operating Cisco Enterprise Network Core Technologies', en: 'Implementing and Operating Cisco Enterprise Network Core Technologies' }, issuer: 'Cisco', status: 'prep' },
-  { name: 'Stormshield CSNE', detail: { fr: 'Certified Stormshield Network Expert', en: 'Certified Stormshield Network Expert' }, issuer: 'Stormshield', status: 'prep' },
 ];
 
 export const vision: L10n[] = [
@@ -105,8 +115,8 @@ export const vision: L10n[] = [
     en: `My goal is to become a well-rounded professional, capable of designing and securing network infrastructures while integrating smart technologies into real-world solutions. I love a hands-on approach and I constantly strive to deepen my knowledge and push my limits.`,
   },
   {
-    fr: `À plus long terme, je souhaite <strong>poursuivre mes études en école d'ingénieur</strong> afin d'acquérir le niveau d'expertise et la légitimité technique nécessaires pour évoluer vers des postes à responsabilités. Je me vois <strong>diriger une équipe</strong>, transmettre ce que j'apprends et fédérer autour de projets ambitieux — une dimension humaine que la finale Cisco m'a confirmé apprécier autant que la technique. À terme, l'idée de <strong>créer ma propre entreprise</strong> m'attire profondément : pouvoir bâtir une structure qui me ressemble, portée par mes convictions techniques et mon goût de l'autonomie, est une perspective qui guide aujourd'hui mes choix.`,
-    en: `In the longer term, I want to <strong>continue my studies at an engineering school</strong> to gain the level of expertise and technical legitimacy needed to move toward positions of responsibility. I see myself <strong>leading a team</strong>, passing on what I learn and rallying people around ambitious projects — a human dimension that the Cisco final confirmed I value as much as the technical side. Eventually, the idea of <strong>starting my own company</strong> deeply appeals to me: building a structure that reflects who I am, driven by my technical convictions and my taste for independence, is a prospect that already shapes my choices today.`,
+    fr: `À plus long terme, je souhaite <strong>poursuivre mes études en école d'ingénieur</strong> afin d'acquérir le niveau d'expertise et la légitimité technique nécessaires pour évoluer vers des postes à responsabilités. Je me vois <strong>diriger une équipe</strong>, transmettre ce que j'apprends et fédérer autour de projets ambitieux — une dimension humaine que la finale Cisco et mes rôles de chef de projet m'ont confirmé apprécier autant que la technique. Côté entreprise, j'ai déjà franchi le pas : avec <strong>RudyLink</strong>, ma micro-entreprise, je porte seul des produits utilisés par de vrais utilisateurs, du code à la production. L'ambition est d'en faire, à terme, une structure qui me ressemble, portée par mes convictions techniques et mon goût de l'autonomie.`,
+    en: `In the longer term, I want to <strong>continue my studies at an engineering school</strong> to gain the level of expertise and technical legitimacy needed to move toward positions of responsibility. I see myself <strong>leading a team</strong>, passing on what I learn and rallying people around ambitious projects — a human dimension that the Cisco final and my project-lead roles confirmed I value as much as the technical side. On the business side, I have already taken the plunge: with <strong>RudyLink</strong>, my micro-business, I run products used by real people on my own, from code to production. The ambition is to grow it, over time, into a company that reflects who I am, driven by my technical convictions and my taste for independence.`,
   },
 ];
 
@@ -152,6 +162,26 @@ export const timeline: { when: L10n; kind: L10n; title: L10n; text: L10n; href?:
       en: 'Networks and information systems for the Department of Technologies Applied to Investigation.',
     },
     logo: true,
+  },
+  {
+    when: { fr: '2026 — auj.', en: '2026 — now' },
+    kind: { fr: 'Micro-entreprise', en: 'Own business' },
+    title: { fr: 'RudyLink', en: 'RudyLink' },
+    text: {
+      fr: 'Nutrition et Knowledge : deux produits web conçus, développés, hébergés et exploités seul.',
+      en: 'Nutrition and Knowledge: two web products designed, built, hosted and run on my own.',
+    },
+    href: 'rudylink',
+  },
+  {
+    when: { fr: '2026 — 27', en: '2026 — 27' },
+    kind: { fr: 'BUT 3 · Cybersécurité', en: 'Year 3 · Cybersecurity' },
+    title: { fr: 'IUT d’Aix-Marseille', en: 'IUT Aix-Marseille' },
+    text: {
+      fr: 'Certification Stormshield CSNE, CPTS en cours. Chef de projet du réseau du site de Marseille et de la SAÉ Omniscientia.',
+      en: 'Stormshield CSNE certification, CPTS underway. Project lead for the Marseille site network and the Omniscientia project.',
+    },
+    href: 'reseau-site-marseille',
   },
   {
     when: { fr: '2026', en: '2026' },
