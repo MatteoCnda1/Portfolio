@@ -3,22 +3,44 @@
 #
 # Lancé toutes les 2 minutes par portfolio-deploy.timer (voir README.md à côté) :
 #   1. git fetch ; rien à faire si le checkout est déjà au niveau d'origin/main ;
-#   2. avance en fast-forward, construit la nouvelle image, recrée le conteneur ;
-#   3. vérifie que nginx répond dans le conteneur.
+#   2. refuse de déployer seul un changement hors du contenu du site (voir AUTO_PATHS) ;
+#   3. avance en fast-forward, construit la nouvelle image, recrée le conteneur ;
+#   4. vérifie que nginx répond dans le conteneur.
 # Un build ou une vérification ratée remet l'image et le commit précédents (le site reste en
 # ligne) et note le commit fautif : il n'est pas retenté avant un nouveau commit sur main.
 #
-#   portfolio-deploy          déploie si main a avancé (minuteur)
-#   portfolio-deploy --force  reconstruit et redéploie, même sans nouveau commit
+#   portfolio-deploy               déploie si main a avancé (minuteur)
+#   portfolio-deploy --force       reconstruit et redéploie, même sans nouveau commit
+#   portfolio-deploy --approve SHA déploie origin/main après relecture, s'il vaut bien SHA
 #
 # Variable : PORTFOLIO_DIR, le checkout (défaut /opt/apps/portfolio/Portfolio).
-# L'état (verrou, dernier commit raté) est rangé dans .git/deploy : hors du dépôt et hors de
-# l'image Docker (.git est dans .dockerignore).
+# L'état (verrou, dernier commit raté ou en attente) est rangé dans .git/deploy : hors du dépôt
+# et hors de l'image Docker (.git est dans .dockerignore).
 set -euo pipefail
 
 BRANCH=main
 
+# Ce que le minuteur déploie sans relecture : le contenu du site, qui ne sert qu'à construire
+# des fichiers statiques (le build tourne sans réseau, voir Dockerfile). Tout le reste décide de
+# ce qui tourne sur le VPS et comment : Dockerfile, .dockerignore, docker-compose*.yml (un
+# docker-compose.override.yml est lu tout seul), .env (peut changer de fichier compose),
+# nginx.conf (un proxy_pass ouvrirait les services internes)… Ces changements attendent
+# --approve. deploy/ n'a d'effet qu'une fois réinstallé à la main.
+AUTO_PATHS=(src public package.json package-lock.json astro.config.mjs tsconfig.json
+  eslint.config.js .gitignore '*.md' .ai .claude deploy)
+
 log() { echo "[portfolio-deploy] $*"; }
+
+usage() {
+  echo "usage : portfolio-deploy [--force | --approve SHA]" >&2
+  exit 2
+}
+
+# Fichiers modifiés entre deux commits hors d'AUTO_PATHS (sans détection des renommages :
+# un fichier sensible déplacé apparaît sous son ancien nom).
+outside_auto_paths() {
+  git diff --no-renames --name-only "$1" "$2" -- . "${AUTO_PATHS[@]/#/:!}"
+}
 
 healthy() {
   local service=$1 i
@@ -32,21 +54,38 @@ healthy() {
 # Tout le travail est dans main() : bash lit la fonction en entier avant de l'exécuter,
 # une réinstallation du script pendant un déploiement ne le perturbe pas.
 main() {
+  local mode=auto approve=
+  case "${1:-}" in
+    '') ;;
+    --force) [ $# -eq 1 ] || usage; mode=force ;;
+    --approve) [ $# -eq 2 ] || usage; mode=approve; approve=$2 ;;
+    *) usage ;;
+  esac
+
   cd "${PORTFOLIO_DIR:-/opt/apps/portfolio/Portfolio}"
   local state
   state="$(git rev-parse --git-dir)/deploy"
   mkdir -p "$state"
   exec 9>"$state/lock"
-  flock -n 9 || { log "un déploiement est déjà en cours"; exit 0; }
+  flock -n 9 || { log "un déploiement est déjà en cours, réessayer dans un instant"; exit 0; }
 
   git fetch --quiet origin "$BRANCH"
   local current target
   current=$(git rev-parse HEAD)
   target=$(git rev-parse "origin/$BRANCH")
 
-  if [ "${1:-}" != "--force" ]; then
+  if [ "$mode" = approve ]; then
+    approve=$(git rev-parse --verify --quiet "$approve^{commit}") \
+      || { log "commit inconnu : $2"; exit 1; }
+    if [ "$approve" != "$target" ]; then
+      log "origin/$BRANCH est à ${target:0:12}, pas à ${approve:0:12} : relire de nouveau"; exit 1
+    fi
+  fi
+
+  if [ "$mode" = auto ]; then
     [ "$current" = "$target" ] && exit 0
     if [ "$(cat "$state/failed" 2>/dev/null)" = "$target" ]; then exit 0; fi
+    if [ "$(cat "$state/held" 2>/dev/null)" = "$target" ]; then exit 0; fi
   fi
 
   if [ "$(git branch --show-current)" != "$BRANCH" ]; then
@@ -55,17 +94,33 @@ main() {
   if ! git diff --quiet || ! git diff --cached --quiet; then
     log "modifications locales dans le checkout : déploiement annulé"; exit 1
   fi
+  if ! git merge-base --is-ancestor "$current" "$target"; then
+    log "origin/$BRANCH ne descend pas de ${current:0:7} (historique réécrit ?) : déploiement annulé"; exit 1
+  fi
+
+  local outside
+  outside=$(outside_auto_paths "$current" "$target")
+  if [ -n "$outside" ] && [ "$mode" != approve ]; then
+    echo "$target" > "$state/held"
+    log "${target:0:7} touche des fichiers qui décident de ce qui tourne sur le VPS :"
+    log "  $(echo "$outside" | paste -sd ' ')"
+    log "en attente de relecture : git -C $PWD diff ${current:0:12} $target -- $(echo "$outside" | paste -sd ' ')"
+    log "puis : sudo -u $(id -un) portfolio-deploy --approve $target"
+    exit 1
+  fi
 
   log "$(date -Is) ${current:0:7} -> ${target:0:7} : $(git log -1 --format=%s "$target")"
-  git merge --quiet --ff-only "$target"
+  [ -n "$outside" ] && log "validé à la main : $(echo "$outside" | paste -sd ' ')"
 
+  # Image en service (lue dans la config encore en place) gardée de côté pour revenir en arrière.
   local image service
   image=$(docker compose config --images | head -1)
-  service=$(docker compose config --services | head -1)
-  # Image en service gardée de côté pour pouvoir revenir en arrière.
   docker image inspect "$image" >/dev/null 2>&1 && docker tag "$image" "$image:previous"
 
-  if ! docker compose build --quiet; then
+  git merge --quiet --ff-only "$target"
+  rm -f "$state/held"
+
+  if ! service=$(docker compose config --services | head -1) || ! docker compose build --quiet; then
     git reset --quiet --hard "$current"
     echo "$target" > "$state/failed"
     log "échec du build de ${target:0:7} : le site reste sur ${current:0:7}"; exit 1
@@ -74,9 +129,10 @@ main() {
   # Recréation forcée : Compose ne voit pas toujours qu'une image reconstruite a changé.
   docker compose up -d --force-recreate
   if ! healthy "$service"; then
+    # Ancienne config d'abord, puis ancienne image : le retour arrière ne garde rien du nouveau commit.
+    git reset --quiet --hard "$current"
     docker tag "$image:previous" "$image"
     docker compose up -d --force-recreate
-    git reset --quiet --hard "$current"
     echo "$target" > "$state/failed"
     log "${target:0:7} ne répond pas : retour à ${current:0:7}"; exit 1
   fi

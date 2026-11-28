@@ -22,6 +22,9 @@ l'état : `bash .ai/ctx.sh` (ou la commande `/handoff` sous Claude Code).
 - Build : `npm run build` (sortie `dist/`).
 - Déploiement : `Dockerfile` + `nginx.conf` (`docker-compose.yml`) sur le VPS, **automatique après chaque
   fusion dans `main`** (minuteur `portfolio-deploy`, voir [`deploy/vps/README.md`](deploy/vps/README.md)).
+  Seul le contenu du site part tout seul : un changement de `Dockerfile`, `docker-compose*.yml`, `.env`,
+  `nginx.conf` ou de tout fichier hors liste attend `portfolio-deploy --approve` sur le VPS.
   Vercel ne sert que les prévisualisations : portfolio.rudylink.eu pointe vers le VPS.
+- `main` est protégée : passage par une PR et statut `Vercel` vert obligatoires, pas de push direct.
 
 <!-- Ajoute ici les règles statiques du projet (workflow git, conventions, contraintes). -->
