@@ -1,0 +1,14 @@
+[Unit]
+Description=Déploie le portfolio quand main avance sur GitHub
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=debian
+Group=debian
+Environment=PORTFOLIO_DIR=/opt/apps/portfolio/Portfolio
+ExecStart=/usr/local/sbin/portfolio-deploy
+TimeoutStartSec=20min
+Nice=10
